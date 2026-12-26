@@ -685,8 +685,16 @@ public class VTAPI : VtolMod
 
     private void OnGUI()
     {
-        if (!_overCloudTester)
-            _overCloudTester = FindObjectOfType<VTOverCloudTester>();
+        switch (currentScene)
+        {
+            case VTScenes.Akutan:
+            case VTScenes.CustomMapBase:
+            case VTScenes.CustomMapBase_OverCloud:
+                if (!_overCloudTester)
+                    _overCloudTester = FindObjectOfType<VTOverCloudTester>();
+                break;
+        }
+        
         if (!_overCloudTester)
             return;
         
